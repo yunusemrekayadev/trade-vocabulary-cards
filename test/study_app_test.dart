@@ -120,18 +120,28 @@ void main() {
     final repository = MemoryStudyRepository();
     await tester.pumpWidget(createTestApp(repository));
     await tester.pumpAndSettle();
-    await select(tester, find.byTooltip('Settings'));
-    await select(tester, find.text('System'));
-    await select(tester, find.text('Dark').last);
+    await select(tester, find.widgetWithText(TextButton, 'Settings'));
+    expect(find.text('System'), findsOneWidget);
+    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Dark'), findsOneWidget);
+    await select(tester, find.text('Dark'));
     expect(repository.snapshot.settings.theme, StudyTheme.dark);
     expect(
       tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
       ThemeMode.dark,
     );
-    await select(tester, find.text('English'));
-    await select(tester, find.text('Turkish').last);
+    await select(tester, find.text('Türkçe'));
     expect(find.text('Ayarlar'), findsOneWidget);
     expect(repository.snapshot.settings.language, 'tr');
+    await select(tester, find.text('English'));
+    await select(tester, find.text('Light'));
+    expect(find.text('Settings'), findsOneWidget);
+    expect(repository.snapshot.settings.language, 'en');
+    expect(repository.snapshot.settings.theme, StudyTheme.light);
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.light,
+    );
     await tester.pumpWidget(const SizedBox.shrink());
   });
 

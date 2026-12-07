@@ -17,7 +17,7 @@ Practice the English vocabulary you need on the job. This offline Flutter app is
 - Recall the Turkish meaning before revealing the answer and a workplace example.
 - Rate recall as Again, Hard, Good, or Easy. See how many terms remain due.
 - Search a deck in either language and expand terms to see usage and the next review date.
-- Keep progress offline. Choose English or Turkish and a light, dark, or system appearance.
+- Keep progress offline. Open **Settings** from the home screen to choose **Light**, **Dark**, or **System** appearance and switch between **English** and **Türkçe**. Your choices are saved on the device.
 
 ## Technical choices
 

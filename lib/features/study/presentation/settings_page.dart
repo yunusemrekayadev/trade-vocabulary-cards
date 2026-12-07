@@ -32,6 +32,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final s = context.strings;
+    final heading = Theme.of(context).textTheme.titleLarge;
     return StudyPage(
       title: s.settings,
       children: ref
@@ -42,68 +43,65 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             data: (state) {
               final settings = state.settings;
               return [
-                InputDecorator(
-                  decoration: InputDecoration(labelText: s.language),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      isExpanded: true,
-                      value: settings.language,
-                      items: [
-                        DropdownMenuItem(value: 'en', child: Text(s.english)),
-                        DropdownMenuItem(value: 'tr', child: Text(s.turkish)),
-                      ],
-                      onChanged: _saving
-                          ? null
-                          : (language) {
-                              if (language != null) {
-                                _change(
-                                  StudySettings(
-                                    language: language,
-                                    theme: settings.theme,
-                                  ),
-                                );
-                              }
-                            },
-                    ),
-                  ),
+                Text(s.theme, style: heading),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final (theme, label) in [
+                      (StudyTheme.system, s.system),
+                      (StudyTheme.light, s.light),
+                      (StudyTheme.dark, s.dark),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: settings.theme == theme,
+                        onSelected: _saving
+                            ? null
+                            : (selected) {
+                                if (selected) {
+                                  _change(
+                                    StudySettings(
+                                      language: settings.language,
+                                      theme: theme,
+                                    ),
+                                  );
+                                }
+                              },
+                      ),
+                  ],
                 ),
-                const SizedBox(height: 18),
-                InputDecorator(
-                  decoration: InputDecoration(labelText: s.theme),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<StudyTheme>(
-                      isExpanded: true,
-                      value: settings.theme,
-                      items: [
-                        DropdownMenuItem(
-                          value: StudyTheme.system,
-                          child: Text(s.system),
-                        ),
-                        DropdownMenuItem(
-                          value: StudyTheme.light,
-                          child: Text(s.light),
-                        ),
-                        DropdownMenuItem(
-                          value: StudyTheme.dark,
-                          child: Text(s.dark),
-                        ),
-                      ],
-                      onChanged: _saving
-                          ? null
-                          : (theme) {
-                              if (theme != null) {
-                                _change(
-                                  StudySettings(
-                                    language: settings.language,
-                                    theme: theme,
-                                  ),
-                                );
-                              }
-                            },
-                    ),
-                  ),
+                const SizedBox(height: 24),
+                Text(s.language, style: heading),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final (language, label) in [
+                      ('en', s.english),
+                      ('tr', s.turkish),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: settings.language == language,
+                        onSelected: _saving
+                            ? null
+                            : (selected) {
+                                if (selected) {
+                                  _change(
+                                    StudySettings(
+                                      language: language,
+                                      theme: settings.theme,
+                                    ),
+                                  );
+                                }
+                              },
+                      ),
+                  ],
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 24),
                 Text(s.offline),
                 if (_saving) const LinearProgressIndicator(),
                 if (_failed)

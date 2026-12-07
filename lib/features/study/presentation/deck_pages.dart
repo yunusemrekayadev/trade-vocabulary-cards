@@ -31,10 +31,9 @@ class DailyStudyPage extends ConsumerWidget {
     return StudyPage(
       title: s.appTitle,
       actions: [
-        IconButton(
-          tooltip: s.settings,
+        TextButton(
           onPressed: () => context.push('/settings'),
-          icon: const Icon(Icons.tune_outlined),
+          child: Text(s.settings),
         ),
         const SizedBox(width: 8),
       ],

@@ -51,7 +51,7 @@ void main() {
   });
 
   testWidgets(
-    'completes a review and reloads its schedule from encrypted Hive',
+    'reloads the review schedule, appearance, and language from encrypted Hive',
     (tester) async {
       final folder = await Directory.systemTemp.createTemp('vocabulary-flow-');
       Hive.init(folder.path);
@@ -78,6 +78,11 @@ void main() {
       await tap(tester, 'Good');
       await waitFor(tester, find.text('Review complete'));
       expect(find.text('You reviewed 2 cards.'), findsOneWidget);
+      await tap(tester, 'Back to decks');
+      await tap(tester, 'Settings');
+      await tap(tester, 'Dark');
+      await tap(tester, 'Türkçe');
+      await waitFor(tester, find.text('Ayarlar'));
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
 
@@ -87,9 +92,13 @@ void main() {
       final saved = await restored.load() as StudySuccess<StudySnapshot>;
       expect(saved.value.progress['patch']?.stage, 1);
       expect(saved.value.progress['backup']?.stage, 0);
+      expect(saved.value.settings.language, 'tr');
+      expect(saved.value.settings.theme, StudyTheme.dark);
       await tester.pumpWidget(createTestApp(restored));
-      await waitFor(tester, find.text('Build your working English'));
-      final deckCount = find.text('2 terms · 1 card due');
+      final title = find.text('Mesleki İngilizceni geliştir');
+      await waitFor(tester, title);
+      expect(Theme.of(tester.element(title)).brightness, Brightness.dark);
+      final deckCount = find.text('2 terim · 1 kart bekliyor');
       await tester.scrollUntilVisible(
         deckCount,
         160,
