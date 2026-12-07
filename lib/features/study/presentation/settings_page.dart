@@ -32,7 +32,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final s = context.strings;
-    final heading = Theme.of(context).textTheme.titleLarge;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     return StudyPage(
       title: s.settings,
       children: ref
@@ -43,72 +44,143 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             data: (state) {
               final settings = state.settings;
               return [
-                Text(s.theme, style: heading),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final (theme, label) in [
-                      (StudyTheme.system, s.system),
-                      (StudyTheme.light, s.light),
-                      (StudyTheme.dark, s.dark),
-                    ])
-                      ChoiceChip(
-                        label: Text(label),
-                        selected: settings.theme == theme,
-                        onSelected: _saving
-                            ? null
-                            : (selected) {
-                                if (selected) {
-                                  _change(
-                                    StudySettings(
-                                      language: settings.language,
-                                      theme: theme,
-                                    ),
-                                  );
-                                }
-                              },
+                _SettingsSection(
+                  icon: Icons.palette_rounded,
+                  title: s.theme,
+                  child: SegmentedButton<StudyTheme>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: StudyTheme.system,
+                        icon: const Icon(Icons.brightness_auto_rounded),
+                        label: Text(s.system),
                       ),
+                      ButtonSegment(
+                        value: StudyTheme.light,
+                        icon: const Icon(Icons.light_mode_rounded),
+                        label: Text(s.light),
+                      ),
+                      ButtonSegment(
+                        value: StudyTheme.dark,
+                        icon: const Icon(Icons.dark_mode_rounded),
+                        label: Text(s.dark),
+                      ),
+                    ],
+                    selected: {settings.theme},
+                    onSelectionChanged: _saving
+                        ? null
+                        : (selection) => _change(
+                            StudySettings(
+                              language: settings.language,
+                              theme: selection.single,
+                            ),
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _SettingsSection(
+                  icon: Icons.translate_rounded,
+                  title: s.language,
+                  child: SegmentedButton<String>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(value: 'en', label: Text(s.english)),
+                      ButtonSegment(value: 'tr', label: Text(s.turkish)),
+                    ],
+                    selected: {settings.language},
+                    onSelectionChanged: _saving
+                        ? null
+                        : (selection) => _change(
+                            StudySettings(
+                              language: selection.single,
+                              theme: settings.theme,
+                            ),
+                          ),
+                  ),
+                ),
+                if (_saving) ...[
+                  const SizedBox(height: 14),
+                  const LinearProgressIndicator(),
+                ],
+                if (_failed) ...[
+                  const SizedBox(height: 14),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      s.saveError,
+                      style: TextStyle(color: colors.error),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 24),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.lock_rounded,
+                      size: 18,
+                      color: colors.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        s.offline,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 24),
-                Text(s.language, style: heading),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final (language, label) in [
-                      ('en', s.english),
-                      ('tr', s.turkish),
-                    ])
-                      ChoiceChip(
-                        label: Text(label),
-                        selected: settings.language == language,
-                        onSelected: _saving
-                            ? null
-                            : (selected) {
-                                if (selected) {
-                                  _change(
-                                    StudySettings(
-                                      language: language,
-                                      theme: settings.theme,
-                                    ),
-                                  );
-                                }
-                              },
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Text(s.offline),
-                if (_saving) const LinearProgressIndicator(),
-                if (_failed)
-                  Semantics(liveRegion: true, child: Text(s.saveError)),
               ];
             },
           ),
+    );
+  }
+}
+
+class _SettingsSection extends StatelessWidget {
+  const _SettingsSection({
+    required this.icon,
+    required this.title,
+    required this.child,
+  });
+
+  final IconData icon;
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                IconBadge(
+                  icon: icon,
+                  color: colors.onPrimaryContainer,
+                  background: colors.primaryContainer,
+                  size: 40,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            child,
+          ],
+        ),
+      ),
     );
   }
 }
