@@ -6,9 +6,10 @@ Practice the English vocabulary you need on the job. This offline Flutter app is
 
 ## Screenshots
 
-| Daily review and decks | Recall a term |
-| --- | --- |
-| <img src="docs/screenshots/daily-review.png" alt="Daily study dashboard with due-card counts and three vocabulary decks" width="300"> | <img src="docs/screenshots/recall.png" alt="A review card showing an English term, its Turkish meaning, and four recall ratings" width="300"> |
+| Daily review | Deck library | Recall a term | Settings |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/daily-review.png" alt="Daily study dashboard with a teal gradient banner, due and reviewed counts, today's progress, and vocabulary decks" width="200"> | <img src="docs/screenshots/deck.png" alt="IT Support deck with a search field and an expanded term showing its example and next review date" width="200"> | <img src="docs/screenshots/recall.png" alt="A flash card showing an English term, its Turkish meaning, a workplace example, and four color-coded recall ratings" width="200"> | <img src="docs/screenshots/settings.png" alt="Settings with segmented appearance and language pickers" width="200"> |
+| <img src="docs/screenshots/daily-review-dark.png" alt="Daily study dashboard in dark mode" width="200"> | <img src="docs/screenshots/deck-dark.png" alt="Deck library in dark mode" width="200"> | <img src="docs/screenshots/recall-dark.png" alt="Recall card in dark mode" width="200"> | <img src="docs/screenshots/settings-dark.png" alt="Settings in dark mode" width="200"> |
 
 ## Features
 
@@ -17,7 +18,21 @@ Practice the English vocabulary you need on the job. This offline Flutter app is
 - Recall the Turkish meaning before revealing the answer and a workplace example.
 - Rate recall as Again, Hard, Good, or Easy. See how many terms remain due.
 - Search a deck in either language and expand terms to see usage and the next review date.
+- Follow today's progress on the home screen and see how much of each deck you have studied.
 - Keep progress offline. Open **Settings** from the home screen to choose **Light**, **Dark**, or **System** appearance and switch between **English** and **Türkçe**. Your choices are saved on the device.
+
+## Design
+
+The interface uses a Material 3 theme built in `lib/core/study_theme.dart`, with matching light and dark modes.
+
+| Element | Choice |
+| --- | --- |
+| Brand | A teal-to-cyan gradient (`#0F766E` to `#0891B2`) for the home banner and accents. |
+| Deck accents | Blue for IT Support, pink for Hospitality, and amber for Workshop. |
+| Recall ratings | Red for Again, amber for Hard, green for Good, and blue for Easy. |
+| Components | Rounded cards, filled search fields, segmented settings pickers, and an animated answer reveal. |
+
+Colors that `ColorScheme` does not cover live in the `StudyPalette` theme extension. Read them with `StudyPalette.of(context)`.
 
 ## Technical choices
 
@@ -51,10 +66,10 @@ flowchart TD
 ├── android/
 ├── ios/
 ├── assets/decks.json
-├── docs/screenshots/
+├── docs/screenshots/       # light and dark screenshots
 ├── integration_test/study_flow_test.dart
 ├── lib/
-│   ├── core/
+│   ├── core/                # startup and Material 3 theme
 │   ├── features/study/
 │   │   ├── data/
 │   │   ├── domain/
