@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "decks": [
+    {
+      "id": "it-support",
+      "topic": "technology",
+      "cards": [
+        {
+          "id": "authentication",
+          "term": "Authentication",
+          "translation": "Kimlik doğrulama",
+          "example": "Enable multi-factor authentication before giving the contractor access."
+        },
+        {
+          "id": "backup",
+          "term": "Backup",
+          "translation": "Yedek",
+          "example": "Check that the backup can be restored before replacing the drive."
+        },
+        {
+          "id": "downtime",
+          "term": "Downtime",
+          "translation": "Kesinti süresi",
+          "example": "Schedule the update after closing to reduce downtime."
+        },
+        {
+          "id": "escalation",
+          "term": "Escalation",
+          "translation": "Üst destek seviyesine aktarma",
+          "example": "Use the escalation procedure when a ticket affects the whole office."
+        },
+        {
+          "id": "known-issue",
+          "term": "Known issue",
+          "translation": "Bilinen sorun",
+          "example": "The printer error is a known issue after the latest update."
+        },
+        {
+          "id": "patch",
+          "term": "Patch",
+          "translation": "Yama",
+          "example": "Apply the security patch to one test machine first."
+        },
+        {
+          "id": "reproduce",
+          "term": "Reproduce the issue",
+          "translation": "Sorunu yeniden oluşturmak",
+          "example": "Record the steps needed to reproduce the issue on another device."
+        },
+        {
+          "id": "workaround",
+          "term": "Workaround",
+          "translation": "Geçici çözüm",
+          "example": "Use the web client as a workaround until the desktop app is fixed."
+        }
+      ]
+    },
+    {
+      "id": "hospitality",
+      "topic": "hospitality",
+      "cards": [
+        {
+          "id": "amenities",
+          "term": "Amenities",
+          "translation": "Tesis olanakları",
+          "example": "The welcome booklet lists the hotel's amenities."
+        },
+        {
+          "id": "complimentary",
+          "term": "Complimentary",
+          "translation": "Ücretsiz ikram veya hizmet",
+          "example": "A complimentary breakfast is included with this booking."
+        },
+        {
+          "id": "deposit",
+          "term": "Deposit",
+          "translation": "Depozito",
+          "example": "We collect a refundable deposit at check-in."
+        },
+        {
+          "id": "housekeeping",
+          "term": "Housekeeping",
+          "translation": "Kat hizmetleri",
+          "example": "Housekeeping can bring clean towels this afternoon."
+        },
+        {
+          "id": "late-checkout",
+          "term": "Late checkout",
+          "translation": "Geç çıkış",
+          "example": "Late checkout is available until two, subject to availability."
+        },
+        {
+          "id": "no-show",
+          "term": "No-show",
+          "translation": "Rezervasyonuna gelmeyen misafir",
+          "example": "Mark the booking as a no-show if the guest never checks in."
+        },
+        {
+          "id": "occupancy",
+          "term": "Occupancy",
+          "translation": "Doluluk oranı",
+          "example": "Weekend occupancy is higher during the festival."
+        },
+        {
+          "id": "vacancy",
+          "term": "Vacancy",
+          "translation": "Boş oda",
+          "example": "We have one vacancy for tonight."
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "topic": "workshop",
+      "cards": [
+        {
+          "id": "calibrate",
+          "term": "Calibrate",
+          "translation": "Kalibre etmek",
+          "example": "Calibrate the measuring instrument before checking the first part."
+        },
+        {
+          "id": "clearance",
+          "term": "Clearance",
+          "translation": "Parçalar arasındaki boşluk",
+          "example": "Check the clearance between the bracket and the housing."
+        },
+        {
+          "id": "fastener",
+          "term": "Fastener",
+          "translation": "Bağlantı elemanı",
+          "example": "Replace the damaged fastener before reassembling the cover."
+        },
+        {
+          "id": "fixture",
+          "term": "Fixture",
+          "translation": "Sabitleme aparatı",
+          "example": "Place the part in the fixture so it stays aligned."
+        },
+        {
+          "id": "gauge",
+          "term": "Gauge",
+          "translation": "Ölçü aleti",
+          "example": "Use the gauge to confirm the opening is the correct size."
+        },
+        {
+          "id": "inspection",
+          "term": "Inspection",
+          "translation": "Muayene veya kontrol",
+          "example": "Record the inspection result on the work order."
+        },
+        {
+          "id": "tolerance",
+          "term": "Tolerance",
+          "translation": "İzin verilen ölçü sapması",
+          "example": "This diameter must stay within the specified tolerance."
+        },
+        {
+          "id": "work-order",
+          "term": "Work order",
+          "translation": "İş emri",
+          "example": "Close the work order after the final inspection is recorded."
+        }
+      ]
+    }
+  ]
+}

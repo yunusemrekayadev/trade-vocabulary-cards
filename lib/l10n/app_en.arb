@@ -1,0 +1,99 @@
+{
+  "@@locale": "en",
+  "appTitle": "Trade Vocabulary Cards",
+  "settings": "Settings",
+  "homeTitle": "Build your working English",
+  "homeInfo": "Practice the English you need on the job.",
+  "dueToday": "Due today",
+  "reviewedToday": "Reviewed today",
+  "review": "Start review",
+  "decks": "Vocabulary decks",
+  "itTitle": "IT Support",
+  "hospitalityTitle": "Hospitality",
+  "workshopTitle": "Workshop",
+  "cardsDue": "{count, plural, =0{Nothing due} =1{1 card due} other{{count} cards due}}",
+  "@cardsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardCount": "{count, plural, =1{1 term} other{{count} terms}}",
+  "@cardCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "library": "Terms",
+  "nextReview": "Next review: {date}",
+  "@nextReview": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "unstudied": "New",
+  "search": "Find a term or translation",
+  "noMatches": "No matching terms",
+  "practiceTitle": "Recall practice",
+  "step": "Card {position} of {total}",
+  "@step": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recall": "Recall the Turkish meaning.",
+  "reveal": "Show answer",
+  "meaning": "Turkish meaning",
+  "example": "On the job",
+  "rate": "How well did you recall it?",
+  "again": "Again",
+  "hard": "Hard",
+  "good": "Good",
+  "easy": "Easy",
+  "againHelp": "Review again today",
+  "hardHelp": "Shorter interval",
+  "goodHelp": "Standard interval",
+  "easyHelp": "Longer interval",
+  "complete": "Review complete",
+  "reviewedCount": "{count, plural, =1{You reviewed 1 card.} other{You reviewed {count} cards.}}",
+  "@reviewedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remaining": "{count, plural, =1{1 card is still due in this session’s decks.} other{{count} cards are still due in this session’s decks.}}",
+  "@remaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDue": "You're caught up",
+  "noDueInfo": "Browse a deck while you wait for the next review.",
+  "done": "Back to decks",
+  "missing": "Deck unavailable",
+  "language": "Interface language",
+  "english": "English",
+  "turkish": "Turkish",
+  "theme": "Appearance",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "offline": "Progress saved on this device",
+  "retry": "Try again",
+  "readError": "Study data could not be loaded.",
+  "saveError": "The change could not be saved. Try again."
+}
